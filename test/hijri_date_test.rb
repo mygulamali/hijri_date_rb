@@ -38,9 +38,12 @@ class HijriDateTest < Minitest::Test
     refute @date == HijriDate::Date.new(@date.year, @date.month + 1, @date.day)
     refute @date == HijriDate::Date.new(@date.year, @date.month, @date.day + 1)
 
-    assert_raises TypeError do
-      @date == Date.today
-    end
+    refute_equal @date, Date.today
+  end
+
+  def test_equality_returns_false_for_other_types
+    refute_equal @date, 42
+    refute_equal @date, nil
   end
 
   def test_add

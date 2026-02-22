@@ -51,9 +51,9 @@ module HijriDate
 
     # comparison operator
     def ==(other)
-      return other.year == year && other.month == month && other.day == day if other.is_a?(Date)
+      return false unless other.is_a?(Date)
 
-      raise TypeError, 'expected HijriDate::Date'
+      other.year == year && other.month == month && other.day == day
     end
 
     # return a new HijriDate object that is n days after the current one.
